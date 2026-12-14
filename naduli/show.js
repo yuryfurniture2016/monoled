@@ -1,50 +1,20 @@
-const stage = document.querySelector(".stage");
-const snout = document.querySelector(".snout");
-const motion = document.querySelector(".motion");
-const response = document.querySelector(".response");
-const preference = matchMedia("(prefers-reduced-motion: reduce)");
-const verdicts = [
-  "Пятачок подтверждает.",
-  "Пятачок настаивает.",
-  "Свинка просит внести хрюк в протокол.",
-  "Пятачок ушёл на заливку.",
-];
-let motionEnabled = !preference.matches;
-let presses = 0;
+const pig = document.querySelector(".pig");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let burst;
 
-function play() {
-  stage.classList.remove("act");
-  if (!motionEnabled) return;
-  // Flush styles so another press restarts the current performance.
-  void stage.offsetWidth;
-  stage.classList.add("act");
-}
-
-function updateMotion() {
-  motion.setAttribute("aria-pressed", String(motionEnabled));
-  if (!motionEnabled) stage.classList.remove("act");
-}
-
-snout.addEventListener("click", () => {
-  response.textContent = verdicts[presses % verdicts.length];
-  presses += 1;
-  play();
+pig.addEventListener("click", () => {
+  if (reducedMotion.matches) return;
+  burst?.cancel();
+  burst = pig.animate([
+    { transform: "none" },
+    { transform: "translateY(10px) scale(1.2, .85) rotate(-9deg)", offset: .18 },
+    { transform: "translateY(-25px) scale(1.24) rotate(11deg)", offset: .38 },
+    { transform: "translate(-6px, 4px) scale(1.09) rotate(-8deg)", offset: .58 },
+    { transform: "translate(6px, -7px) scale(1.14) rotate(6deg)", offset: .76 },
+    { transform: "none" },
+  ], { duration: 620, easing: "ease-out" });
 });
 
-motion.addEventListener("click", () => {
-  motionEnabled = !motionEnabled;
-  stage.classList.toggle("motion-opt-in", motionEnabled);
-  updateMotion();
-  if (motionEnabled) play();
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches) burst?.cancel();
 });
-
-preference.addEventListener("change", () => {
-  motionEnabled = !preference.matches;
-  stage.classList.remove("motion-opt-in");
-  updateMotion();
-});
-
-snout.hidden = false;
-motion.hidden = false;
-updateMotion();
-play();
