@@ -44,9 +44,9 @@ const action = profile
 const row = (q, a, attr = "") =>
   `<details ${attr}><summary>${q}</summary><div>${a}</div></details>`;
 const schedule = `<section class="band" id="schedule"><div class="wrap split"><h2>Расписание занятий</h2><div><h3>${day} · индивидуально</h3><p>Выберите время для индивидуальной тренировки. Если вы впервые на льду, начнём с основ.</p>${action}</div></div></section>`;
-const directions = `<section class="wrap split" id="map"><h2>Как добраться</h2><div><h3>Москва, 5-я Четверная ул. им. А. Трусовой, вл. 5</h3><p>На схеме отмечены вход, раздевалка и прокат коньков.</p><a class="link" href="https://timchik.click/naduli/" rel="noreferrer">Схема прохода ↗</a></div></section>`;
+const directions = `<section class="wrap split" id="map"><h2>Как добраться</h2><div><h3>Москва, 5-я Четверная ул. им. А. Трусовой, вл. 5</h3><p>На схеме отмечены вход, раздевалка и прокат коньков.</p><a class="link" href="${root}naduli/" rel="noreferrer">Схема прохода ↗</a></div></section>`;
 const faq = `<section class="wrap split" id="faq"><h2>Вопросы и ответы</h2><div>
-${row("Где уточнить время работы катка?", `По субботам каток работает до ухода последнего посетителя. <a href="https://timchik.click/naduli/" rel="noreferrer">Уточнить время закрытия ↗</a>`)}
+${row("Где уточнить время работы катка?", `По субботам каток работает до ухода последнего посетителя. <a href="${root}naduli/" rel="noreferrer">Уточнить время закрытия ↗</a>`)}
 ${row("Что взять на тренировку?", "Перчатки, термоноски и одежду, в которой удобно приседать.")}
 ${profile && extras.replace ? row("Можно ли поменять тренера?", `Да. Для этого обратитесь к <a href="#coach">старшему тренеру</a>.`) : ""}
 </div></section>`;
